@@ -15,11 +15,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory()->create([
+            'name' => 'Admin User',
+            'email' => 'admin@rplibrary.com',
+            'password' => bcrypt('password'),
+            'role' => 'admin'
+        ]);
 
         User::factory()->create([
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'email' => 'user@rplibrary.com',
+            'password' => bcrypt('password'),
+            'role' => 'user'
+        ]);
+
+        \App\Models\Book::create([
+            'title' => 'Mastering Laravel 13',
+            'author' => 'Mas Aldeen',
+            'description' => 'The complete guide to mastering the latest Laravel framework.',
+            'published_year' => 2026,
+            'stock' => 5
         ]);
     }
 }
